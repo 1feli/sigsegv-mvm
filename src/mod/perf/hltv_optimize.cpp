@@ -38,7 +38,7 @@ namespace Mod::Perf::HLTV_Optimize
         static ConVarRef tv_maxclients("tv_maxclients");
         bool tv_enabled = tv_enable.GetBool();
 
-        hltvServerEmpty = hltvserver->GetNumClients() == 0;
+        hltvServerEmpty = hltvserver->GetNumClients() == 0 && !recording;
         auto state = TeamplayRoundBasedRules()->State_Get();
 
         bool hasplayer = tv_maxclients.GetInt() != 0;
@@ -281,6 +281,7 @@ namespace Mod::Perf::HLTV_Optimize
 		{
             tickChanges.clear();
             last_restore_tick = -1;
+			recording = false;
         }
 	};
 	CMod s_Mod;
