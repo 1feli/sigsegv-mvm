@@ -627,7 +627,7 @@ public:
 	CFrameSnapshot();
 	~CFrameSnapshot();
 
-#ifndef SE_IS_TF2
+#if !defined(SE_IS_TF2) && !defined(SE_IS_CSS)
     CInterlockedInt			m_ListIndex;	// Index info CFrameSnapshotManager::m_FrameSnapshots.
 #endif
 
